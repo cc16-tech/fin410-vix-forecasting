@@ -1,0 +1,4 @@
+model,MAE,RMSE,n,MAE_skill_vs_persistence
+Persistence,2.506,4.1329,1766,0.0
+AR(10),2.4348,4.0526,1766,0.0284
+GradientBoosting,2.4234,4.0796,1766,0.0329

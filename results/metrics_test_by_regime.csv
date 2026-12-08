@@ -1,0 +1,10 @@
+regime,model,MAE,RMSE,n,MAE_skill_vs_persistence
+calm (<20),Persistence,1.7282,2.8025,1042,0.0
+calm (<20),AR(10),1.7135,2.7602,1042,0.0085
+calm (<20),GradientBoosting,1.6962,2.7465,1042,0.0185
+elevated (20-30),Persistence,2.8867,4.1696,573,0.0
+elevated (20-30),AR(10),2.8875,4.2058,573,-0.0002
+elevated (20-30),GradientBoosting,2.8347,4.1346,573,0.018
+stressed (>=30),Persistence,6.4283,8.9216,151,0.0
+stressed (>=30),AR(10),5.6942,8.5076,151,0.1142
+stressed (>=30),GradientBoosting,5.8808,8.8161,151,0.0852
