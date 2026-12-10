@@ -54,6 +54,8 @@ More tables in `results/`: by VIX regime (`metrics_test_by_regime.csv`), by year
 
 I'm relatively satisfied with the 3.3% improvement in MAE for educational and research purposes. However, it isn't enough for me to confidently rely on this model when making investment decisions. I wasn't too surprised that AR(10) performed better during stressed markets, improving on persistence by 11.4% compared to 8.5% for gradient boosting. I think having fewer inputs and a simpler model could be beneficial during uncertain market conditions, although I haven't tested whether that explains the difference.
 
+During the 2015 to 2019 validation period, gradient boosting actually performed worse than persistence, with an MAE of 2.09 compared to 1.97. This gives me another reason to question whether the improvement during the testing period represents a genuine forecasting edge.
+
 I'm not fully convinced that my results provide enough evidence of a genuine forecasting edge. I didn't conduct a significance test, and the daily forecast errors overlap. With more time and research, I would like to see whether I could achieve an MAE improvement of 10% or higher without unnecessarily increasing model complexity.
 
 If I were to continue this project, I would experiment with forecasting the VIX two trading days ahead and eight to ten trading days ahead. I would compare those results against my original five-day forecast to identify similarities, differences, and potential outliers. This could give me a better understanding of how the forecast horizon affects model performance and how I could refine my original approach.
