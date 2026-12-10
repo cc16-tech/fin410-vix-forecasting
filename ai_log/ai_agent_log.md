@@ -29,8 +29,8 @@ Prompts below are summarized and sanitized. Personal notes and unrelated convers
 ## Other AI use (disclosure)
 
 - **Slides and speaker notes.** The slide deck and its first speaker notes were drafted with an AI tool, then revised by me. I rewrote the notes in my own words and checked every number against the files in `results/`.
-- **README, first draft.** An earlier version of the four README narrative sections was drafted with ChatGPT from my speaker notes and committed to the repository. I replaced all four sections with text I wrote myself (commit 62a3967), then added a paragraph on the validation result (commit 6236f75).
+- **README, first draft.** An earlier version of the four README narrative sections was drafted with ChatGPT from my speaker notes and committed to the repository. I then replaced all four sections with my own text (commit 62a3967) and added a paragraph on the validation result (commit 6236f75). I used ChatGPT again while revising my README, for editing and technical clarification.
 - **Code.** All code in `src/` and `run_all.py` was written by the agent under the course policy that allows AI-generated code. I reviewed and ran it, and I am responsible for being able to explain it.
 
 **What I kept / what I changed by hand:**
-<!-- CRISTIAN WRITES: after reviewing each file, note what you kept, what you changed, and anything you asked the agent to redo. -->
+Throughout this project, I realized that there is a difference between being able to produce a functioning machine learning model and actually understanding the methodology behind it. I revisited several concepts and worked through my README with ChatGPT to better reflect my own understanding, using AI for editing and technical clarification. Moving forward, I want to be more involved in each stage of development rather than focusing primarily on the final results.
