@@ -18,5 +18,19 @@ Prompts below are summarized and sanitized. Personal notes and unrelated convers
 - Linear regression printed divide/overflow warnings. The agent identified these as false warnings from NumPy 2 on Apple's math library, silenced only those, and added checks that every prediction is a finite number.
 - Added persistence to the validation table so the tuning results can be compared with the simplest baseline.
 
+## Session 2: December 7 to 9, 2026 (same agent, supporting work)
+
+- **Deadline and Canvas checks.** The agent read my Canvas assignment pages and announcements to confirm the project requirements, the rubric weights, and the deadline.
+- **Slide guide.** The agent wrote an outline for six slides (what each slide should cover, which numbers and charts to use). It did not write the slide text.
+- **Presentation review.** The agent reviewed two versions of my slide deck and flagged: the missing "Why Cboe?" answer, a typo, no GitHub link, and instruction text left in the speaker notes. I fixed these.
+- **Demo preparation.** The agent wrote the steps for running `run_all.py` live and a short explanation of each printed line.
+- **Publishing.** With my approval, the agent created the public GitHub repository, pushed the code and results, and later pushed the slides and my README edits.
+
+## Other AI use (disclosure)
+
+- **Slides and speaker notes.** The slide deck and its first speaker notes were drafted with an AI tool, then revised by me. I rewrote the notes in my own words and checked every number against the files in `results/`.
+- **README, first draft.** An earlier version of the four README narrative sections was drafted with ChatGPT from my speaker notes and committed to the repository. I replaced all four sections with text I wrote myself (commit 62a3967), then added a paragraph on the validation result (commit 6236f75).
+- **Code.** All code in `src/` and `run_all.py` was written by the agent under the course policy that allows AI-generated code. I reviewed and ran it, and I am responsible for being able to explain it.
+
 **What I kept / what I changed by hand:**
 <!-- CRISTIAN WRITES: after reviewing each file, note what you kept, what you changed, and anything you asked the agent to redo. -->
