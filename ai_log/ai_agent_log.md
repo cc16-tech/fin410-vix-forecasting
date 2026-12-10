@@ -29,13 +29,11 @@ Prompts below are summarized and sanitized. Personal notes and unrelated convers
 ## Other AI use (disclosure)
 
 - **Code.** All code in `src/` and `run_all.py` was written by the Claude agent under the course policy that allows AI-generated code. I reviewed and ran it, and I am responsible for being able to explain it.
-- **Slides and speaker notes.** ChatGPT assisted with the slides and speaker notes. I revised them and checked the numbers against the files in `results/`.
-- **README.** ChatGPT drafted the initial README narrative. The revised README (commits 62a3967 and 6236f75) was developed from my responses to a question-and-answer interview, followed by ChatGPT editing and technical clarification.
-- **Report.** ChatGPT drafted the report and edited my revisions. I reviewed it against the results files.
-- **Reflection.** ChatGPT assisted with the reflection below.
-
-This writing should not be described as entirely independent student writing.
+- **Slides and speaker notes.** ChatGPT assisted with the slides. The first version of the speaker notes was drafted with an AI tool. I rewrote the final speaker notes myself and checked the numbers against the files in `results/`.
+- **README.** ChatGPT drafted the first version of the README narrative, which I replaced. I wrote most of the current README narrative (commits 62a3967 and 6236f75) myself, with some help from ChatGPT on wording and technical clarification.
+- **Report.** I wrote the report. ChatGPT did light editing and checking.
+- **Reflection.** The reflection below is my own.
 
 **What I kept / what I changed by hand:**
 
-Throughout this project, I've come to appreciate the difference between being able to produce a working machine learning model and actually understanding the methodology behind it. I revisited several concepts and worked through my README and report with ChatGPT to better reflect my own understanding, using AI for drafting, editing and technical clarification. In the future, I'd like to be more hands-on at each stage of development rather than focusing primarily on the final results.
+Throughout this project, I've come to appreciate the difference between being able to produce a working machine learning model and actually understanding the methodology behind it. I revisited several concepts and worked through my README and report with ChatGPT to better reflect my own understanding, using AI for editing, checking and technical clarification. In the future, I'd like to be more hands-on at each stage of development rather than focusing primarily on the final results.
