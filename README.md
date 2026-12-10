@@ -4,7 +4,9 @@ FIN 410 Data Mining & Machine Learning, Project 2 (Fall 2026)
 
 **Team:** Cristian Calix
 
-The VIX measures how much volatility the market expects from the S&P 500 over the next 30 days, not which direction it will move. I'm trying to predict the closing level of the VIX five trading days ahead. I chose this because I like to monitor volatility when evaluating the risk in my own portfolio. I wanted to see whether machine learning could give me a better forecast than simply using today's VIX.
+## The problem
+
+The VIX, commonly known as the market's fear index, measures expected S&P 500 volatility over the next 30 days. I was interested in predicting the VIX five trading days ahead to gain a better understanding of what market volatility could look like going into the following week. Having this information could help me better prepare for diversification and risk management within my own portfolio. By comparing machine learning against simpler forecasting methods, I wanted to see if I could build a model that provides some sort of predictive edge when evaluating my portfolio positions.
 
 ## Dataset
 
@@ -14,7 +16,9 @@ The VIX measures how much volatility the market expects from the S&P 500 over th
 - **License:** Cboe publishes the file for public download, but its redistribution terms were not confirmed, so the data is **not included** in this repository. `run_all.py` downloads it and keeps only rows up to the cutoff.
 - **Fixed data version:** the frozen slice has SHA-256 `a0bfb4730e0657b277c1116ceabd0e0820c50a1572c949f8182e48eedcb8de84` (see `results/data_manifest.json`). If Cboe ever revises old values, the run prints a warning and the numbers may differ from the table below.
 
-I used Cboe because it publishes the VIX, so I could get the data directly from the source. I was able to retrieve 9,327 daily closes covering almost 37 years without needing a login. I haven't confirmed the redistribution rights, so the raw data isn't included in the repository and is downloaded when the code runs.
+### Why Cboe?
+
+I chose Cboe based on my AI assistant's recommendation and because it publishes the VIX itself. Having access to 9,327 daily observations gave me almost 37 years of historical data to train and evaluate my models across different market conditions. I would be interested in testing whether using fewer years of more recent data could actually improve my forecasts. Since I haven't confirmed Cboe's redistribution rights, the raw data is downloaded through the code rather than included in my repository.
 
 ## Approach
 
@@ -26,7 +30,13 @@ I used Cboe because it publishes the VIX, so I could get the data directly from 
   3. Gradient boosting (scikit-learn): predicts the 5-day change, added back to today's close. Settings chosen on validation from an 8-setting grid.
 - **Chronological split (fixed before seeing results):** train 1990 to 2014, validation 2015 to 2019, test January 2020 to November 2026. A training row is only used if its 5-day-ahead target falls inside the training period, so no future label leaks across a boundary. After tuning, models are refit on train plus validation and scored once on the test period.
 
-I split the data by date because I didn't want the models training on answers from the future. I used 1990 to 2014 for training, 2015 to 2019 for tuning, and 2020 to November 2026 for testing. Persistence assumes the VIX will be the same five trading days from now as it is today. AR(10) uses linear regression based on the last 10 daily closes. Gradient boosting uses 20 features from historical VIX data to predict the five-day change. Since tree-based models struggle to predict levels outside what they've seen during training, I used today's VIX as the starting point and added the predicted change. I tried different settings using only the validation period to compare them, then refit the models on the training and validation data without using the test period to make those decisions.
+### In my own words
+
+I split the data into three different periods. I trained the models using data from 1990 to 2014, tuned them from 2015 to 2019, and tested them from 2020 to November 2026. Splitting the data chronologically helped prevent data leakage.
+
+Persistence forecasts the VIX five trading days ahead by assuming that it will remain at the same value as today. AR(10) uses linear regression on the closing levels of the last ten trading days to try to outperform persistence. Gradient boosting uses 20 historical features and builds decision trees sequentially. Each additional tree attempts to minimize the errors made by the previous ensemble. Rather than predicting the future closing level directly, I had gradient boosting predict the change in the VIX and add it to today's closing value. This helps address the limitations of decision trees when predicting levels outside their training experience.
+
+During the validation period, I experimented with different model settings and selected those that produced the lowest validation error. I kept the final testing period separate to avoid influencing the results.
 
 ## Results (test period, 1,766 forecasts, VIX points)
 
@@ -40,7 +50,13 @@ Validation MAE (2015 to 2019): persistence 1.967, AR(10) 1.934, best gradient bo
 
 More tables in `results/`: by VIX regime (`metrics_test_by_regime.csv`), by year (`metrics_test_by_year.csv`), and all tuning scores (`validation_tuning.csv`). Figures in `results/figures/`.
 
-Gradient boosting had the lowest average error, but the improvement wasn't that large. Its test MAE was 2.423 compared to 2.506 for persistence, which is about a 3.3% improvement. AR(10) had the lowest RMSE at 4.053, and gradient boosting actually lost to persistence during the 2015 to 2019 validation period (2.09 vs. 1.97 MAE). When the VIX was 30 or higher at the time of the forecast, AR(10) improved on persistence by 11.4%, compared to 8.5% for gradient boosting. I can't say whether that 3.3% overall improvement is a real edge or just specific to this test period because the daily forecast errors overlap and I didn't run a significance test. Looking at the charts, the models tend to react to major spikes after they happen rather than predict them ahead of time.
+### What the results mean
+
+I'm relatively satisfied with the 3.3% improvement in MAE for educational and research purposes. However, it isn't enough for me to confidently rely on this model when making investment decisions. I wasn't too surprised that AR(10) performed better during stressed markets, improving on persistence by 11.4% compared to 8.5% for gradient boosting. I think having fewer inputs and a simpler model could be beneficial during uncertain market conditions, although I haven't tested whether that explains the difference.
+
+I'm not fully convinced that my results provide enough evidence of a genuine forecasting edge. I didn't conduct a significance test, and the daily forecast errors overlap. With more time and research, I would like to see whether I could achieve an MAE improvement of 10% or higher without unnecessarily increasing model complexity.
+
+If I were to continue this project, I would experiment with forecasting the VIX two trading days ahead and eight to ten trading days ahead. I would compare those results against my original five-day forecast to identify similarities, differences, and potential outliers. This could give me a better understanding of how the forecast horizon affects model performance and how I could refine my original approach.
 
 **Caution:** daily 5-day-ahead errors overlap, so they are not independent. No significance test was run, and the small differences above should not be read as proven improvements.
 
